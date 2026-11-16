@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard | VoCity</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+     
+<section class="get-started">
+
+    {% if session["role"] == "admin" %}
+
+        <h1>Welcome, Admin!</h1>
+        <p>Manage community reports and proposals.</p>
+
+        <a href="/admin-reports" class="auth-button">
+            Manage Reports
+        </a>
+
+        <a href="/admin-proposals" class="auth-button">
+            Manage Proposals
+        </a>
+
+    {% else %}
+
+        <h1>Welcome, {{ session["fullname"] }}!</h1>
+        <p>Welcome to your VoCity dashboard.</p>
+
+        <a href="/reports" class="auth-button">
+            Community Reports
+        </a>
+
+        <a href="/proposals" class="auth-button">
+            Proposals
+        </a>
+
+        <a href="/my-submissions" class="auth-button">
+            My Submissions
+        </a>
+
+    {% endif %}
+
+    <a href="/logout" class="auth-button">Log Out</a>
+
+</section>
+</body>
+</html>
+

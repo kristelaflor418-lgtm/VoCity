@@ -1,0 +1,61 @@
+ 
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Submissions | VoCity</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="submissions-container">
+
+    <h1>My Submissions</h1>
+    <p class="page-description">Track the status of your community reports and proposals.</p>
+
+    <section class="submission-section">
+        <h2>Community Reports</h2>
+
+        {% for report in reports %}
+        <div class="submission-card">
+            <h3>{{ report[2] }}</h3>
+            <p>{{ report[3] }}</p>
+            <p><strong>Location:</strong> {{ report[4] }}</p>
+            <span class="status">{{ report[5] }}</span>
+
+{% if report[6] %}
+<p><strong>Admin Remarks:</strong> {{ report[6] }}</p>
+{% endif %}
+
+        </div>
+        {% else %}
+        <p class="empty-message">You haven't submitted any reports yet.</p>
+        {% endfor %}
+    </section>
+
+    <section class="submission-section">
+        <h2>Community Proposals</h2>
+
+        {% for proposal in proposals %}
+        <div class="submission-card">
+            <h3>{{ proposal[2] }}</h3>
+            <p>{{ proposal[3] }}</p>
+            <p><strong>Location:</strong> {{ proposal[4] }}</p>
+            <span class="status">{{ proposal[5] }}</span>
+
+            {% if proposal[6] %}
+<p><strong>Admin Remarks:</strong> {{ proposal[6] }}</p>
+{% endif %} 
+
+        </div>
+        {% else %}
+        <p class="empty-message">You haven't submitted any proposals yet.</p>
+        {% endfor %}
+    </section>
+
+    <a href="/dashboard" class="auth-button">Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>
+

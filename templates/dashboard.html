@@ -1,0 +1,21 @@
+ <!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard | VoCity</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <section class="get-started">
+        <h1>Welcome, {{ session["fullname"] }}!</h1>
+        <p>Welcome to your VoCity dashboard.</p>
+
+        <a href="/reports" class="auth-button">Community Reports</a>
+        <a href="/proposals" class="auth-button">Proposals</a>
+        <a href="/logout" class="auth-button">Log Out</a>
+         <a href="/my-submissions" class="auth-button">My Submissions</a>
+
+    </section>
+
+</body>
+</html>

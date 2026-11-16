@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Community Reports | VoCity</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <section class="get-started">
+        <h1>Community Reports</h1>
+        <p>Report problems and concerns in your municipality.</p>
+
+        <form action="/reports" method="POST">
+            <p>
+                <input type="text" name="title" placeholder="Report Title" required>
+            </p>
+
+            <p>
+                <textarea name="description" placeholder="Describe the concern" required></textarea>
+            </p>
+
+            <p>
+                <input type="text" name="location" placeholder="Location" required>
+            </p>
+
+            <button type="submit" class="auth-button">Submit Report</button>
+        </form>
+
+        <a href="/dashboard">Back to Dashboard</a>
+    </section>
+
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Manage Reports | VoCity</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="submissions-container">
+
+    <h1>Community Reports</h1>
+    <p class="page-description">Review reports submitted by residents.</p>
+
+    {% for report in reports %}
+    <div class="submission-card">
+        <h3>{{ report[2] }}</h3>
+        <p>{{ report[3] }}</p>
+        <p><strong>Location:</strong> {{ report[4] }}</p>
+        <p><strong>Submitted by:</strong>   {{ report[7] }}
+</p>
+        <span class="status">{{ report[5] }}</span>
+
+<form action="/update-report/{{ report[0] }}" method="POST">
+    <label>Update Status:</label>
+
+    <select name="status">
+        <option value="Pending">Pending</option>
+        <option value="Under Review">Under Review</option>
+        <option value="In Progress">In Progress</option>
+        <option value="Resolved">Resolved</option>
+        <option value="Rejected">Rejected</option>
+    </select>
+
+ 
+<p>
+    <textarea name="remarks"
+        placeholder="Add remarks or feedback..."></textarea>
+</p>
+
+
+    <button type="submit" class="auth-button">
+        Save Status
+    </button>
+</form>
+
+    </div>
+    {% else %}
+    <p class="empty-message">No reports submitted yet.</p>
+    {% endfor %}
+
+    <p><a href="/admin-dashboard">Back to Admin Dashboard</a></p>
+
+</div>
+
+</body>
+</html>
+
+ 

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Manage Proposals | VoCity</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="submissions-container">
+
+    <h1>Community Proposals</h1>
+    <p class="page-description">Review proposals submitted by residents.</p>
+
+    {% for proposal in proposals %}
+    <div class="submission-card">
+        <h3>{{ proposal[2] }}</h3>
+        <p>{{ proposal[3] }}</p>
+        <p><strong>Location:</strong> {{ proposal[4] }}</p>
+        <p><strong>Submitted by:</strong> {{ proposal[7] }}</p>
+         
+<span class="status">{{ proposal[5] }}</span>
+
+<form action="/update-proposal/{{ proposal[0] }}" method="POST">
+    <label>Update Status:</label>
+
+    <select name="status">
+        <option value="Pending">Pending</option>
+        <option value="Under Review">Under Review</option>
+        <option value="Approved">Approved</option>
+        <option value="Rejected">Rejected</option>
+    </select>
+
+ <p>
+    <textarea name="remarks"
+        placeholder="Add remarks or feedback..."></textarea>
+</p>
+
+
+    <button type="submit" class="auth-button">
+        Save Status
+    </button>
+</form>
+
+    </div>
+    {% else %}
+    <p class="empty-message">No proposals submitted yet.</p>
+    {% endfor %}
+
+    <p><a href="/admin-dashboard">Back to Admin Dashboard</a></p>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login | VoCity</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <section class="get-started">
+        <h1>Welcome Back!</h1>
+        <p>Log in to your VoCity account.</p>
+
+        <form action="/login" method="POST">
+            <p>
+                <input type="email" name="email" placeholder="Email Address" required>
+            </p>
+
+            <p>
+                <input type="password" name="password" placeholder="Password" required>
+            </p>
+
+            <button type="submit" class="auth-button">Log In</button>
+        </form>
+
+        <p>Don't have an account? <a href="/register">Register</a></p>
+    </section>
+
+</body>
+</html>

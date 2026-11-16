@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register | VoCity</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <section class="get-started">
+        <h1>Create an Account</h1>
+        <p>Join your community through VoCity.</p>
+
+        <form action="/register" method="POST">
+            <p>
+                <input type="text" name="fullname" placeholder="Full Name" required>
+            </p>
+
+            <p>
+                <input type="email" name="email" placeholder="Email Address" required>
+            </p>
+
+            <p>
+                <input type="password" name="password" placeholder="Password" required>
+            </p>
+
+            <button type="submit" class="auth-button">Register</button>
+        </form>
+
+        <p>Already have an account? <a href="/login">Log In</a></p>
+    </section>
+
+</body>
+</html>
